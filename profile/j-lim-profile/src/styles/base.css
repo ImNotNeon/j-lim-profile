@@ -1,0 +1,13 @@
+:root {
+  --coral: #df4e3c;
+  --amber: #f59e0b;
+  --sky-text: #0f172a;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #b6dcf6;
+}

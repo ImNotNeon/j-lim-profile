@@ -1,0 +1,41 @@
+/* Sleek Project Modal Entrance + Animated Airplane Dog Banner */
+@keyframes modalGlideIn {
+  0% { opacity: 0; transform: translateY(26px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+#project-modal.flex .modal-panel {
+  animation: modalGlideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes dogBob {
+  0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+  50% { transform: translateY(-6px) rotate(1.5deg); }
+}
+.modal-dog-bob {
+  animation: dogBob 2.2s ease-in-out infinite;
+}
+@keyframes propSpin {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.18); }
+}
+.modal-prop-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: propSpin 0.14s linear infinite;
+}
+
+/* Falling Clickable Parachute Airdrop Crates */
+@keyframes chuteSway {
+  0%, 100% { transform: translateX(-50%) rotate(-7deg); }
+  50% { transform: translateX(-50%) rotate(7deg); }
+}
+.chute-crate {
+  position: fixed;
+  z-index: 29;
+  cursor: pointer;
+  animation: chuteSway 2.3s ease-in-out infinite;
+  filter: drop-shadow(0 10px 16px rgba(15, 23, 42, 0.25));
+  transition: transform 0.15s ease;
+}
+.chute-crate:hover {
+  filter: drop-shadow(0 14px 20px rgba(223, 78, 60, 0.35));
+}

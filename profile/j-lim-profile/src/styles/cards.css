@@ -1,0 +1,90 @@
+/* Frosted Editorial Cards */
+.frosted-card {
+  background: rgba(255, 253, 249, 0.88);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    0 18px 42px -12px rgba(15, 23, 42, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.22s ease, opacity 0.25s ease;
+}
+.frosted-twilight {
+  background: rgba(11, 19, 38, 0.82);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(186, 230, 253, 0.22);
+  box-shadow:
+    0 26px 64px rgba(2, 6, 23, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Magnetic Tilt Cards */
+.tilt-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.tilt-card:hover {
+  border-color: rgba(223, 78, 60, 0.42);
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.18);
+}
+.tilt-card.skill-match {
+  border-color: #df4e3c !important;
+  box-shadow: 0 20px 44px -10px rgba(223, 78, 60, 0.28), 0 0 0 2px rgba(223, 78, 60, 0.35);
+}
+.tilt-card.skill-dim {
+  opacity: 0.4;
+  filter: saturate(0.5);
+}
+
+/* Smooth Aerodynamic Glide Reveal (gentle drift + subtle banking settle while scrolling) */
+.fly-in {
+  opacity: 0;
+  will-change: transform, opacity;
+  transform: translate3d(0, 26px, 0) scale(0.978);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--fly-delay, 0ms),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--fly-delay, 0ms);
+}
+.fly-in-left {
+  transform: translate3d(-14px, 24px, 0) rotate(-0.5deg) scale(0.98);
+}
+.fly-in-right {
+  transform: translate3d(14px, 24px, 0) rotate(0.5deg) scale(0.98);
+}
+.fly-in-up {
+  transform: translate3d(0, 28px, 0) scale(0.976);
+}
+.fly-in.flown-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+}
+
+.stamp-reveal {
+  opacity: 0;
+  will-change: transform, opacity;
+  transform: translate3d(0, 24px, 0) scale(0.982);
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.stamp-reveal.stamped {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.stamp-badge {
+  transform: rotate(-8deg) scale(1.22);
+  opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.18s, opacity 0.35s ease 0.18s;
+}
+.stamp-reveal.stamped .stamp-badge {
+  transform: rotate(-6deg) scale(1);
+  opacity: 1;
+}
+
+/* Boarding Pass Perforation */
+.boarding-pass { position: relative; overflow: hidden; }
+.perf-divider { position: relative; border-top: 2px dashed rgba(15, 23, 42, 0.14); }
+@media (min-width: 768px) {
+  .perf-divider { border-top: none; border-left: 2px dashed rgba(15, 23, 42, 0.14); }
+}

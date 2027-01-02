@@ -1,0 +1,83 @@
+/* Full-Viewport Scroll-Synced Sky Gradient */
+#sky-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #a7d5f7 0%, #dceffb 55%, #fcfdff 100%);
+}
+
+/* Ambient Starfield (fades in during dusk/twilight) */
+#starfield {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s linear;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+.star-dot {
+  position: absolute;
+  border-radius: 9999px;
+  background: #fffbeb;
+  animation: twinkle var(--dur, 3s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Ambient Clouds Layer — Strictly BEHIND all cards and content (z-index: 2) */
+#cloud-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.35s ease;
+}
+@keyframes cloudFloat {
+  0% { transform: translateX(-18vw); }
+  100% { transform: translateX(118vw); }
+}
+.ambient-cloud {
+  position: absolute;
+  left: 0;
+  animation: cloudFloat var(--cdur, 55s) linear var(--cdelay, 0s) infinite;
+  will-change: transform;
+}
+.ambient-cloud svg path {
+  fill: var(--cloud-fill, rgba(255, 255, 255, 0.86));
+  transition: fill 0.35s ease;
+}
+
+/* Fixed 3D Biplane Canvas — IN FRONT of cards (pointer-events: none) so never clipped! */
+#aviator-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 25;
+  pointer-events: none;
+}
+
+/* Speech Bubble Anchored Above the 3D Biplane */
+#plane-bubble {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 28;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-999px, -999px, 0) scale(0.85);
+  transition: opacity 0.22s ease;
+  max-width: 210px;
+}
+#plane-bubble.show { opacity: 1; }
+
+/* Open Hero Stage Outline Hint (completely clear so just the plane floats in sky!) */
+.hero-stage-zone {
+  background: transparent;
+  border: none;
+}

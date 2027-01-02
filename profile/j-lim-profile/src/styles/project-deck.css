@@ -1,0 +1,16 @@
+.deck { position:relative; touch-action:pan-y; user-select:none; }
+.deck > article { position:absolute; top:44px; left:50%; width:min(390px, 82vw); box-sizing:border-box; background:rgba(255,255,255,.97); box-shadow:0 26px 50px rgba(15,23,42,.2); transition:transform .55s cubic-bezier(.22,1,.36,1), opacity .4s, visibility .4s; }
+.deck > article.front { animation:deckFloat 5s ease-in-out infinite; }
+@keyframes deckFloat { 50% { translate:0 -12px; } }
+.deck-nav { display:flex; justify-content:center; align-items:center; gap:18px; margin-top:12px; font:700 13px 'JetBrains Mono',monospace; color:#0f172a; }
+.deck-nav button { width:42px; height:42px; border-radius:50%; background:#fff; box-shadow:0 6px 16px rgba(15,23,42,.18); }
+.deck-nav button:hover { background:#df4e3c; color:#fff; }
+.deck-nav span { background:rgba(255,255,255,.85); padding:4px 12px; border-radius:999px; }
+.deck-help { margin-top:10px; text-align:center; font-size:11px; font-weight:600; color:#475569; }
+@media (prefers-reduced-motion:reduce) { .deck > article { transition:none; animation:none !important; } }
+
+.deck-view { display:flex; justify-content:flex-end; }
+.deck-view button { padding:8px 16px; border-radius:999px; background:#0f172a; color:#fff; font-size:12px; font-weight:700; }
+.deck-nav[hidden] { display:none; }
+.deck.all { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap:20px; height:auto !important; user-select:auto; }
+.deck.all > article { position:static; width:auto; transform:none !important; opacity:1 !important; visibility:visible !important; animation:none; }
